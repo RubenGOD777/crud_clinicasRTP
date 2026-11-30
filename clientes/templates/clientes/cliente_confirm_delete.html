@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"
+        <title>Clientes RTP</title>
+    </head>
+    <body>
+        <div class="container">
+            <h2>¿Está seguro de que desea eliminar este cliente?
+                {{ cliente.nombre }} {{ cliente.apellido }}
+            </h2>
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit">Confirmar</button>
+                <a href="{% url 'clientes_list' %}">Cancelar</a>
+            </form>
+        </div>
+    </body>
+</html>
+    
+               
