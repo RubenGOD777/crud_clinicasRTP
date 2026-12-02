@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clinica: Tu sitio para apartar tu cita medica</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="boxicons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>ClinSoc</h1>
+            <p>TU SALUD, NUESTRA PRIORIDAD</p>
+        </div>
+
+        <a href="#" class="logo">Clinica clinSoc</a>
+        <div class="menu">
+            <a href="#home">Inicio</a>
+            <a href="#Registro medico">Registro medico</a>
+            <a href="#Reservacion">Reservacion</a>
+            <a href="#Ubicacion">Ubicacion</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+        <div class="menu2">
+            <a href="#"><i class='bx bxl-instagram-alt'></i></a>
+            <a href="#"><i class='bx bxl-facebook-square'></i></a>
+            <div class="bx bx-menu" id="menu-icon"></div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h5 id="typed"></h5>
+            <h1>TU CITA MEDICA</h1>
+            <p>Descubre nuestros servicios <br> Conoce a nuestros medicos</p>
+            <a href="#" class="btn">Inicia sesion</a>
+        </div>
+    </section>
+
+    <section class="columnas" id="Registro medico">
+        <div class="col-text">
+            <h2>Registro medico</h2>
+            <p>En clinSoc nos preocupamos por tu salud, por eso te ofrecemos la mejor experiencia para que apartes tu cita medica de manera rapida y sencilla.</p>
+            <a href="#" class="btn">Aparta tu cita</a>
+        </div>
+
+        <div data-aos="zoom-in-up" class="col-content">
+            <div class="row">
+                <div class="row-img">
+                    <img src="img/clinicaa.png" alt="clinica">
+                </div>
+                <h4>Clinicas mas buscadas</h4>
+            </div>
+
+            <div class="row">
+                <div class="row-img">
+                    <img src="img/sala.png" alt="sala de espera">
+                </div>
+                <h4>Medicos mas buscados</h4>
+            </div>
+
+            <div class="row">
+                <div class="row-img">
+                    <img src="img/paciente.png" alt="medicos">
+                </div>
+                <h4>Medicos disponibles</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="aviso" id="Reservacion">
+        <div class="aviso-img">
+            <img src="img/doctores.png" alt="Doctores">
+        </div>
+        <div class="aviso-text">
+            <h5>Tu cita medica</h5>
+            <h2>Reserva tu cita en línea</h2>
+            <p>En clinSoc nos preocupamos por tu salud, por eso te ofrecemos la mejor experiencia para que apartes tu cita medica de manera rapida y sencilla.</p>
+            <a href="#" class="btn">Aparta tu cita</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <section class="contacto" id="contacto">
+        <div class="contacto-text">
+            <h2>Contacto</h2>
+            <p>¿Tienes alguna duda? Déjanos un mensaje y te responderemos a la brevedad.</p>
+        </div>
+
+        <div class="contacto-form">
+            <form id="formulario-contacto">
+                <div class="input-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo">
+                </div>
+
+                <div class="input-group">
+                    <label for="correo">Correo electrónico:</label>
+                    <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com">
+                </div>
+
+                <div class="input-group">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
+                </div>
+
+                <p id="mensaje-error" style="color: red; display: none; font-weight: bold;"></p>
+
+                <button type="submit" class="btn">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CATEGORÍAS / SWIPER -->
+    <section class="categorias">
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <article class="resultado-clinica">
+                        <img class="resul-clinica-imagen" src="img/resultado.jpg" alt="Resultado clínico">
+                        <div class="resultado-clinica-content">
+                            <h3>Tecnología</h3>
+                            <p>Clínica estación de resultados y análisis médicos</p>
+                            <a href="#" class="resultados-clinica-btn">Ver más</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <article class="resultado-clinica">
+                        <img class="resul-clinica-imagen" src="img/laboratorio.jpg" alt="Laboratorio clínico">
+                        <div class="resultado-clinica-content">
+                            <h3>Laboratorio</h3>
+                            <p>Análisis clínicos con la mejor tecnología</p>
+                            <a href="#" class="resultados-clinica-btn">Ver más</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="swiper-slide">
+                    <article class="resultado-clinica">
+                        <img class="resul-clinica-imagen" src="img/consulta.jpg" alt="Consulta médica">
+                        <div class="resultado-clinica-content">
+                            <h3>Consulta</h3>
+                            <p>Agenda tu cita con nuestros especialistas</p>
+                            <a href="#" class="resultados-clinica-btn">Ver más</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Paginación -->
+            <div class="swiper-pagination"></div>
+
+            <!-- Botones de navegación -->
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+
+            <!-- Scrollbar -->
+            <div class="swiper-scrollbar"></div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>
