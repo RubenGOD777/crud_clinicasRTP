@@ -1,0 +1,461 @@
+* {
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'valley';
+    src: url(fonts/opensans_condensed.ttf);
+    font-style: normal;
+    font-weight: bold;
+}
+
+@font-face {
+    font-family: 'valley';
+    src: url(fonts/opensans_condensedme.ttf);
+    font-style: normal;
+    font-weight: 300;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ====== HEADER ====== */
+header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 100;
+    background: transparent;
+    padding: 30px 15px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: .50s ease all;
+}
+
+header.sticky {
+    padding: 8px 15%;
+    backdrop-filter: blur(35px);
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+}
+
+.header-content h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-family: 'valley';
+}
+
+.header-content p {
+    margin: 0;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+}
+
+.logo {
+    color: aliceblue;
+    font-size: 24px;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    color: aquamarine;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 20px;
+    margin: 15px 20px;
+}
+
+.menu a:hover {
+    color: rgb(203, 16, 16);
+    border-bottom: 1px dashed rgb(48, 202, 37);
+}
+
+.menu2 {
+    display: flex;
+    align-items: center;
+}
+
+#menu-icon {
+    font-size: 30px;
+    color: #d1d5db;
+    cursor: pointer;
+    display: none;
+    z-index: 1001;
+}
+
+section {
+    padding: 70px 15% 60px;
+}
+
+/* ====== HERO ====== */
+.hero {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to left,
+        rgba(137,41,73,0.7),
+        rgba(67,106,172,0.7),
+        rgba(67,183,184,0.7)
+    ), url(img/imagen_clinica.jpg);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-family: 'valley';
+    font-weight: bold;
+    font-size: 5rem;
+}
+
+.hero-text p {
+    font-family: 'valley';
+    font-weight: 300;
+    font-size: 1.5rem;
+}
+
+.hero-text h5 {
+    font-family: 'valley';
+    font-weight: 300;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    margin-bottom: 10px;
+    min-height: 25px; /* evita que el layout salte cuando Typed está vacío */
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #892aad;
+    color: white;
+    border: 2px solid transparent;
+    font-size: 15px;
+    transition: .50s ease all;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: transparent;
+    color: #892aad;
+    border: 2px solid #892aad;
+    transform: translateX(10px);
+}
+
+/* ====== SECCIÓN DE LAS 3 IMÁGENES CIRCULARES ====== */
+.col-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    align-items: center;
+    text-align: center;
+}
+
+.row-img {
+    width: 250px;
+    height: 250px;
+    overflow: hidden;
+    margin: 0 auto;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.row-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.7s ease transform;
+}
+
+.row-img img:hover {
+    transform: scale(1.2);
+}
+
+.col-content h4 {
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.col-content h4:hover {
+    color: #892aad;
+}
+
+/* ====== SECCIÓN DE ABAJO (FOTO DE LOS MÉDICOS Y TEXTO) ====== */
+.aviso {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 9rem;
+}
+
+.aviso-img {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.aviso-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: 0.7s ease transform;
+}
+
+.aviso-img img:hover {
+    transform: scale(1.1);
+}
+
+.aviso-text h5 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #892aad;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+}
+
+.aviso-text h2 {
+    font-size: 3rem;
+    margin: 0 0 20px 0;
+    line-height: 1.1;
+}
+
+.aviso-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* ====== SECCIÓN DE CONTACTO ====== */
+.contacto {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 5rem;
+    background-color: #f9f9f9;
+}
+
+.contacto-text h2 {
+    font-size: 3rem;
+    color: #892aad;
+    margin-bottom: 20px;
+}
+
+.contacto-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+.contacto-form form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.input-group input,
+.input-group textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: Arial, Helvetica, sans-serif;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #892aad;
+}
+
+.contacto-form .btn {
+    width: 100%;
+    cursor: pointer;
+    border: none;
+}
+
+/* ====== SECCIÓN CATEGORÍAS / SWIPER ====== */
+.categorias {
+    position: relative;
+    padding: 50px 15%;
+    background: #f9f9f9;
+}
+
+.swiper {
+    width: 100%;
+    max-width: 900px;
+    height: 400px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border-radius: 16px;
+}
+
+.resultado-clinica {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+    background: #fff;
+}
+
+.resul-clinica-imagen {
+    width: 45%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.resultado-clinica-content {
+    flex: 1;
+}
+
+.resultado-clinica-content h3 {
+    font-size: 1.8rem;
+    color: #892aad;
+    margin-bottom: 10px;
+}
+
+.resultado-clinica-content p {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.resultados-clinica-btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #892aad;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.resultados-clinica-btn:hover {
+    background: transparent;
+    color: #892aad;
+    border: 2px solid #892aad;
+}
+
+/* Swiper controles con color de marca */
+.swiper-pagination-bullet-active {
+    background: #892aad;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+    color: #892aad;
+}
+
+.swiper-scrollbar-drag {
+    background: #892aad;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 968px) {
+    #menu-icon {
+        display: block;
+    }
+
+    .menu {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        background: #000;
+        height: 100vh;
+        width: 100%;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        left: 100%;
+        padding: 40px 60px;
+        transition: .50s ease all;
+    }
+
+    .menu a {
+        font-size: 2.2rem;
+    }
+
+    .menu.open {
+        left: 0;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+
+    header.sticky {
+        padding: 7% 5%;
+    }
+
+    .aviso {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .contacto {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .categorias {
+        padding: 40px 5%;
+    }
+
+    .swiper {
+        height: auto;
+    }
+
+    .resultado-clinica {
+        flex-direction: column;
+    }
+
+    .resul-clinica-imagen {
+        width: 100%;
+        height: 200px;
+    }
+}
