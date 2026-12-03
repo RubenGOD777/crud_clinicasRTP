@@ -51,7 +51,8 @@
         <div data-aos="zoom-in-up" class="col-content">
             <div class="row">
                 <div class="row-img">
-                    <img src="{'% static 'clientes/img/clinica.png' %}" alt="clinica">
+                    <!-- CORREGIDO: Se cambió {'% por {% -->
+                    <img src="{% static 'clientes/img/clinica.png' %}" alt="clinica">
                 </div>
                 <h4>Clinicas mas buscadas</h4>
             </div>
@@ -146,7 +147,8 @@
                 <!-- Slide 3 -->
                 <div class="swiper-slide">
                     <article class="resultado-clinica">
-                        <img class="resul-clinica-imagen" src="img/consulta.jpg" alt="Consulta médica">
+                        <!-- CORREGIDO: Se agregó {% static %} -->
+                        <img class="resul-clinica-imagen" src="{% static 'clientes/img/consulta.jpg' %}" alt="Consulta médica">
                         <div class="resultado-clinica-content">
                             <h3>Consulta</h3>
                             <p>Agenda tu cita con nuestros especialistas</p>
@@ -171,9 +173,39 @@
     <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Tu script personalizado (si lo usas, asegúrate de que no choque con lo de abajo) -->
     <script src="{% static 'js/script.js' %}"></script>
+
+    <!-- INICIALIZACIÓN DE LIBRERÍAS (AGREGADO) -->
     <script>
+        // 1. Animaciones AOS
         AOS.init();
+
+        // 2. Texto animado (Typed.js)
+        var typed = new Typed('#typed', {
+            strings: ['Bienvenido a ClinSoc', 'Tu salud es primero', 'Agenda tu cita'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            loop: true
+        });
+
+        // 3. Carrusel (Swiper)
+        const swiper = new Swiper('.swiper', {
+            direction: 'horizontal',
+            loop: true,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            scrollbar: {
+                el: '.swiper-scrollbar',
+            },
+        });
     </script>
 </body>
 </html>
