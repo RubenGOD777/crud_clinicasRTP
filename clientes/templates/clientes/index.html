@@ -5,8 +5,8 @@
     <title>Clinica: Tu sitio para apartar tu cita medica</title>
     {% load static %}
 
-    <link rel="stylesheet" href={% static 'estilos.css' %}>"
-    <link rel="stylesheet" href={% static 'boxicons.min.css' %}>
+    <link rel="stylesheet" href="{% static 'clientes/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'clientes/boxicons.min.css' %}">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
 </head>
@@ -51,21 +51,21 @@
         <div data-aos="zoom-in-up" class="col-content">
             <div class="row">
                 <div class="row-img">
-                    <img src="img/clinicaa.png" alt="clinica">
+                    <img src="{'% static 'clientes/img/clinica.png' %}" alt="clinica">
                 </div>
                 <h4>Clinicas mas buscadas</h4>
             </div>
 
             <div class="row">
                 <div class="row-img">
-                    <img src="img/sala.png" alt="sala de espera">
+                    <img src="{% static 'clientes/img/sala.png' %}" alt="sala de espera">
                 </div>
                 <h4>Medicos mas buscados</h4>
             </div>
 
             <div class="row">
                 <div class="row-img">
-                    <img src="img/paciente.png" alt="medicos">
+                    <img src="{% static 'clientes/img/paciente.png' %}" alt="medicos">
                 </div>
                 <h4>Medicos disponibles</h4>
             </div>
@@ -74,7 +74,7 @@
 
     <section class="aviso" id="Reservacion">
         <div class="aviso-img">
-            <img src="img/doctores.png" alt="Doctores">
+            <img src="{% static 'clientes/img/doctores.png' %}" alt="Doctores">
         </div>
         <div class="aviso-text">
             <h5>Tu cita medica</h5>
@@ -122,7 +122,7 @@
                 <!-- Slide 1 -->
                 <div class="swiper-slide">
                     <article class="resultado-clinica">
-                        <img class="resul-clinica-imagen" src="img/resultado.jpg" alt="Resultado clínico">
+                        <img class="resul-clinica-imagen" src="{% static 'clientes/img/resultado.jpg' %}" alt="Resultado clínico">
                         <div class="resultado-clinica-content">
                             <h3>Tecnología</h3>
                             <p>Clínica estación de resultados y análisis médicos</p>
@@ -134,7 +134,7 @@
                 <!-- Slide 2 -->
                 <div class="swiper-slide">
                     <article class="resultado-clinica">
-                        <img class="resul-clinica-imagen" src="img/laboratorio.jpg" alt="Laboratorio clínico">
+                        <img class="resul-clinica-imagen" src="{% static 'clientes/img/laboratorio.jpg' %}" alt="Laboratorio clínico">
                         <div class="resultado-clinica-content">
                             <h3>Laboratorio</h3>
                             <p>Análisis clínicos con la mejor tecnología</p>
