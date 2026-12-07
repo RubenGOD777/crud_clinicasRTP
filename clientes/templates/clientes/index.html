@@ -193,14 +193,24 @@
             scrollbar: { el: '.swiper-scrollbar' },
         });
 
-        // 5. LÓGICA DEL MENÚ HAMBURGUESA (RESTAURADO)
+               // 5. LÓGICA DEL MENÚ HAMBURGUESA Y CIERRE AUTOMÁTICO
         let menuIcon = document.querySelector('#menu-icon');
         let navbar = document.querySelector('.menu');
+        let menuLinks = document.querySelectorAll('.menu a'); // Seleccionamos todos los enlaces del menú
 
+        // Abrir/Cerrar con el icono
         menuIcon.onclick = () => {
             menuIcon.classList.toggle('bx-x');
             navbar.classList.toggle('open');
         };
+
+        // Cerrar el menú automáticamente al hacer clic en un enlace
+        menuLinks.forEach(link => {
+            link.onclick = () => {
+                menuIcon.classList.remove('bx-x');
+                navbar.classList.remove('open');
+            };
+        });
     </script>
 </body>
 </html>
