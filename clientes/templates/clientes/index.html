@@ -5,7 +5,6 @@
     <title>Clinica: Tu sitio para apartar tu cita medica</title>
     {% load static %}
 
-    <!-- Tus estilos y librerías -->
     <link rel="stylesheet" href="{% static 'clientes/estilos.css' %}">
     <link rel="stylesheet" href="{% static 'clientes/boxicons.min.css' %}">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -34,6 +33,9 @@
     </header>
 
     <section class="hero" id="home">
+        <!-- Este div es el encargado de mostrar las imágenes de fondo -->
+        <div class="hero-bg" id="hero-bg"></div>
+        
         <div class="hero-text">
             <h5 id="typed"></h5>
             <h1>TU CITA MEDICA</h1>
@@ -85,7 +87,6 @@
         </div>
     </section>
 
-    <!-- SECCIÓN DE CONTACTO -->
     <section class="contacto" id="contacto">
         <div class="contacto-text">
             <h2>Contacto</h2>
@@ -116,11 +117,9 @@
         </div>
     </section>
 
-    <!-- SECCIÓN DE CATEGORÍAS / SWIPER -->
     <section class="categorias">
         <div class="swiper">
             <div class="swiper-wrapper">
-                <!-- Slide 1 -->
                 <div class="swiper-slide">
                     <article class="resultado-clinica">
                         <img class="resul-clinica-imagen" src="{% static 'clientes/img/resultado.jpg' %}" alt="Resultado clínico">
@@ -132,7 +131,6 @@
                     </article>
                 </div>
 
-                <!-- Slide 2 -->
                 <div class="swiper-slide">
                     <article class="resultado-clinica">
                         <img class="resul-clinica-imagen" src="{% static 'clientes/img/laboratorio.jpg' %}" alt="Laboratorio clínico">
@@ -144,7 +142,6 @@
                     </article>
                 </div>
 
-                <!-- Slide 3 -->
                 <div class="swiper-slide">
                     <article class="resultado-clinica">
                         <img class="resul-clinica-imagen" src="{% static 'clientes/img/imagen_clinica.jpg' %}" alt="Consulta médica">
@@ -157,38 +154,29 @@
                 </div>
             </div>
 
-            <!-- Paginación -->
             <div class="swiper-pagination"></div>
-
-            <!-- Botones de navegación -->
             <div class="swiper-button-prev"></div>
             <div class="swiper-button-next"></div>
-
-            <!-- Scrollbar -->
             <div class="swiper-scrollbar"></div>
         </div>
     </section>
 
-    <!-- LIBRERÍAS EXTERNAS -->
     <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
-    <!-- TU SCRIPT PERSONALIZADO (Opcional si ya lo tienes en js/script.js) -->
     <script src="{% static 'js/script.js' %}"></script>
     
-    <!-- INICIALIZACIÓN DE SCRIPTS -->
     <script>
-        // 1. Inicializar Animaciones AOS
+        // 1. Animaciones AOS
         AOS.init();
 
-        // 2. Efecto del menú al hacer scroll (Activa tu clase .sticky del CSS)
+        // 2. Efecto del menú al hacer scroll
         window.addEventListener("scroll", function(){
             var header = document.querySelector("header");
             header.classList.toggle("sticky", window.scrollY > 0);
         });
 
-        // 3. Inicializar Texto animado (Typed.js)
+        // 3. Texto animado
         var typed = new Typed('#typed', {
             strings: ['Bienvenido a ClinSoc', 'Tu salud es primero', 'Agenda tu cita'],
             typeSpeed: 50,
@@ -196,22 +184,42 @@
             loop: true
         });
 
-        // 4. Inicializar el Carrusel (Swiper)
+        // 4. Carrusel (Swiper)
         const swiper = new Swiper('.swiper', {
             direction: 'horizontal',
             loop: true,
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-            },
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
-            scrollbar: {
-                el: '.swiper-scrollbar',
-            },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+            scrollbar: { el: '.swiper-scrollbar' },
         });
+
+        // 5. Cambio automático de fondo en el Hero (cada 6 segundos)
+        const heroBg = document.getElementById('hero-bg');
+        
+        // Asegúrate de que estos nombres coincidan con tus imágenes en static/clientes/img/
+        const imagenesFondo = [
+            "{% static 'clientes/img/imagen_clinica.jpg' %}",
+            "{% static 'clientes/img/consultorio.jpg' %}",
+            "{% static 'clientes/img/doctores.png' %}",
+            "{% static 'clientes/img/sala.png' %}",
+            "{% static 'clientes/img/paciente.png' %}"
+        ];
+
+        let indiceFondo = 0;
+
+        function cambiarFondo() {
+            // Aplicamos el degradado de color + la imagen de fondo
+            heroBg.style.backgroundImage = `linear-gradient(to left, rgba(137,41,73,0.7), rgba(67,106,172,0.7), rgba(67,183,184,0.7)), url('${imagenesFondo[indiceFondo]}')`;
+            
+            // Avanzamos a la siguiente imagen
+            indiceFondo = (indiceFondo + 1) % imagenesFondo.length;
+        }
+
+        // Ejecutamos la función al cargar la página
+        cambiarFondo(); 
+        
+        // Configuramos el intervalo (6000 ms = 6 segundos)
+        setInterval(cambiarFondo, 6000);
     </script>
 </body>
 </html>
