@@ -86,6 +86,20 @@
         </div>
     </section>
 
+    <!-- ====== NUEVA SECCIÓN DE UBICACIÓN ====== -->
+    <section class="ubicacion" id="Ubicacion">
+        <div class="ubicacion-text">
+            <h2>Ubicación</h2>
+            <p>Visítanos en nuestra clínica central. Estamos ubicados en una zona de fácil acceso para tu comodidad.</p>
+            <p><strong>Dirección:</strong> Av. Principal #123, Col. Centro, Ciudad de México.</p>
+            <p><strong>Horario:</strong> Lunes a Viernes de 8:00 AM a 6:00 PM</p>
+        </div>
+        <div class="ubicacion-mapa">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120580.41674233042!2d-99.20930016691676!3d19.390700303497946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5bd1563%3A0x6c366f0e2de02ff7!2sCiudad%20de%20M%C3%A9xico%2C%20CDMX!5e0!3m2!1ses-419!2smx!4v1700000000000!5m2!1ses-419!2smx" width="100%" height="350" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+    <!-- ====== FIN SECCIÓN DE UBICACIÓN ====== -->
+
     <section class="contacto" id="contacto">
         <div class="contacto-text">
             <h2>Contacto</h2>
@@ -193,18 +207,16 @@
             scrollbar: { el: '.swiper-scrollbar' },
         });
 
-               // 5. LÓGICA DEL MENÚ HAMBURGUESA Y CIERRE AUTOMÁTICO
+        // 5. LÓGICA DEL MENÚ HAMBURGUESA Y CIERRE AUTOMÁTICO
         let menuIcon = document.querySelector('#menu-icon');
         let navbar = document.querySelector('.menu');
-        let menuLinks = document.querySelectorAll('.menu a'); // Seleccionamos todos los enlaces del menú
+        let menuLinks = document.querySelectorAll('.menu a');
 
-        // Abrir/Cerrar con el icono
         menuIcon.onclick = () => {
             menuIcon.classList.toggle('bx-x');
             navbar.classList.toggle('open');
         };
 
-        // Cerrar el menú automáticamente al hacer clic en un enlace
         menuLinks.forEach(link => {
             link.onclick = () => {
                 menuIcon.classList.remove('bx-x');
