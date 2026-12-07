@@ -164,7 +164,6 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     
-    <!-- CORREGIDO: La ruta ahora apunta a la carpeta correcta de tu js -->
     <script src="{% static 'js/script.js' %}"></script>
     
     <script>
@@ -193,6 +192,15 @@
             navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
             scrollbar: { el: '.swiper-scrollbar' },
         });
+
+        // 5. LÓGICA DEL MENÚ HAMBURGUESA (RESTAURADO)
+        let menuIcon = document.querySelector('#menu-icon');
+        let navbar = document.querySelector('.menu');
+
+        menuIcon.onclick = () => {
+            menuIcon.classList.toggle('bx-x');
+            navbar.classList.toggle('open');
+        };
     </script>
 </body>
 </html>
