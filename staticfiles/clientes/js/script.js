@@ -7,10 +7,10 @@ window.addEventListener('scroll', function () {
 
 // ====== CAMBIO DE IMAGEN DEL HERO ======
 const imagenes = [
-    'img/consultorio.jpg',
-    'img/doctor1.jpg',
-    'img/doctores2.jpg',
-    'img/receta.jpg'
+    STATIC_URL + 'img/consultorio.jpg',
+    STATIC_URL +'img/doctor1.jpg',
+    STATIC_URL + 'img/doctores2.jpg',
+    STATIC_URL + 'img/receta.jpg'
 ];
 
 const heroSection = document.querySelector('.hero');
