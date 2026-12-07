@@ -33,7 +33,7 @@
     </header>
 
     <section class="hero" id="home">
-        <!-- Este div es el encargado de mostrar las imágenes de fondo -->
+        <!-- Este div es el encargado de mostrar las imágenes de fondo (El CSS hace la magia) -->
         <div class="hero-bg" id="hero-bg"></div>
         
         <div class="hero-text">
@@ -77,7 +77,7 @@
 
     <section class="aviso" id="Reservacion">
         <div class="aviso-img">
-            <img src="{% static 'clientes/img/doctores.png' %}" alt="Doctores">
+            <img src="{% static 'clientes/img/doctores2.jpg' %}" alt="Doctores">
         </div>
         <div class="aviso-text">
             <h5>Tu cita medica</h5>
@@ -192,34 +192,6 @@
             navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
             scrollbar: { el: '.swiper-scrollbar' },
         });
-
-        // 5. Cambio automático de fondo en el Hero (cada 6 segundos)
-        const heroBg = document.getElementById('hero-bg');
-        
-        // Asegúrate de que estos nombres coincidan con tus imágenes en static/clientes/img/
-        const imagenesFondo = [
-            "{% static 'clientes/img/imagen_clinica.jpg' %}",
-            "{% static 'clientes/img/consultorio.jpg' %}",
-            "{% static 'clientes/img/doctores.png' %}",
-            "{% static 'clientes/img/sala.png' %}",
-            "{% static 'clientes/img/paciente.png' %}"
-        ];
-
-        let indiceFondo = 0;
-
-        function cambiarFondo() {
-            // Aplicamos el degradado de color + la imagen de fondo
-            heroBg.style.backgroundImage = `linear-gradient(to left, rgba(137,41,73,0.7), rgba(67,106,172,0.7), rgba(67,183,184,0.7)), url('${imagenesFondo[indiceFondo]}')`;
-            
-            // Avanzamos a la siguiente imagen
-            indiceFondo = (indiceFondo + 1) % imagenesFondo.length;
-        }
-
-        // Ejecutamos la función al cargar la página
-        cambiarFondo(); 
-        
-        // Configuramos el intervalo (6000 ms = 6 segundos)
-        setInterval(cambiarFondo, 6000);
     </script>
 </body>
 </html>
