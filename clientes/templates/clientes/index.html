@@ -5,6 +5,7 @@
     <title>Clinica: Tu sitio para apartar tu cita medica</title>
     {% load static %}
 
+    <!-- Tus estilos y librerías -->
     <link rel="stylesheet" href="{% static 'clientes/estilos.css' %}">
     <link rel="stylesheet" href="{% static 'clientes/boxicons.min.css' %}">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -51,7 +52,6 @@
         <div data-aos="zoom-in-up" class="col-content">
             <div class="row">
                 <div class="row-img">
-                    <!-- CORREGIDO: Quité la llave { y usé la imagen 'consultorio.jpg' que sí tienes -->
                     <img src="{% static 'clientes/img/consultorio.jpg' %}" alt="clinica">
                 </div>
                 <h4>Clinicas mas buscadas</h4>
@@ -59,7 +59,6 @@
 
             <div class="row">
                 <div class="row-img">
-                    <!-- CORREGIDO: Usé 'sala.png' que sí existe -->
                     <img src="{% static 'clientes/img/sala.png' %}" alt="sala de espera">
                 </div>
                 <h4>Medicos mas buscados</h4>
@@ -67,7 +66,6 @@
 
             <div class="row">
                 <div class="row-img">
-                    <!-- CORREGIDO: Usé 'paciente.png' que sí existe -->
                     <img src="{% static 'clientes/img/paciente.png' %}" alt="medicos">
                 </div>
                 <h4>Medicos disponibles</h4>
@@ -77,7 +75,6 @@
 
     <section class="aviso" id="Reservacion">
         <div class="aviso-img">
-            <!-- CORREGIDO: Usé 'doctores.png' que sí existe -->
             <img src="{% static 'clientes/img/doctores.png' %}" alt="Doctores">
         </div>
         <div class="aviso-text">
@@ -126,7 +123,6 @@
                 <!-- Slide 1 -->
                 <div class="swiper-slide">
                     <article class="resultado-clinica">
-                        <!-- CORREGIDO: Usé 'resultado.jpg' que sí existe -->
                         <img class="resul-clinica-imagen" src="{% static 'clientes/img/resultado.jpg' %}" alt="Resultado clínico">
                         <div class="resultado-clinica-content">
                             <h3>Tecnología</h3>
@@ -139,7 +135,6 @@
                 <!-- Slide 2 -->
                 <div class="swiper-slide">
                     <article class="resultado-clinica">
-                        <!-- CORREGIDO: Usé 'laboratorio.jpg' que sí existe -->
                         <img class="resul-clinica-imagen" src="{% static 'clientes/img/laboratorio.jpg' %}" alt="Laboratorio clínico">
                         <div class="resultado-clinica-content">
                             <h3>Laboratorio</h3>
@@ -152,7 +147,6 @@
                 <!-- Slide 3 -->
                 <div class="swiper-slide">
                     <article class="resultado-clinica">
-                        <!-- CORREGIDO: Usé 'imagen_clinica.jpg' porque no tienes 'consulta.jpg' -->
                         <img class="resul-clinica-imagen" src="{% static 'clientes/img/imagen_clinica.jpg' %}" alt="Consulta médica">
                         <div class="resultado-clinica-content">
                             <h3>Consulta</h3>
@@ -175,21 +169,34 @@
         </div>
     </section>
 
+    <!-- LIBRERÍAS EXTERNAS -->
     <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- TU SCRIPT PERSONALIZADO (Opcional si ya lo tienes en js/script.js) -->
     <script src="{% static 'js/script.js' %}"></script>
     
-    <!-- AGREGADO: Inicialización para que funcione el carrusel y el texto -->
+    <!-- INICIALIZACIÓN DE SCRIPTS -->
     <script>
+        // 1. Inicializar Animaciones AOS
         AOS.init();
 
+        // 2. Efecto del menú al hacer scroll (Activa tu clase .sticky del CSS)
+        window.addEventListener("scroll", function(){
+            var header = document.querySelector("header");
+            header.classList.toggle("sticky", window.scrollY > 0);
+        });
+
+        // 3. Inicializar Texto animado (Typed.js)
         var typed = new Typed('#typed', {
             strings: ['Bienvenido a ClinSoc', 'Tu salud es primero', 'Agenda tu cita'],
             typeSpeed: 50,
+            backSpeed: 30,
             loop: true
         });
 
+        // 4. Inicializar el Carrusel (Swiper)
         const swiper = new Swiper('.swiper', {
             direction: 'horizontal',
             loop: true,
